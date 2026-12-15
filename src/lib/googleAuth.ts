@@ -18,11 +18,20 @@ import {
   reportNetworkReachability,
 } from '../hooks/useOnlineStatus';
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const firebaseConfigured = Boolean(
+  firebaseConfig.apiKey &&
+  !firebaseConfig.apiKey.startsWith('ISI_') &&
+  firebaseConfig.projectId &&
+  !firebaseConfig.projectId.startsWith('ISI_')
+);
+const app = firebaseConfigured ? initializeApp(firebaseConfig) : null;
+const auth = app ? getAuth(app) : null;
 
-// Pertahankan sesi akun Google di perangkat meski PWA/browser ditutup
-setPersistence(auth, browserLocalPersistence).catch(() => undefined);
+// Firebase bersifat opsional agar aplikasi kas/nota tetap berjalan secara lokal
+// sampai pemilik memasukkan konfigurasi Firebase yang valid.
+if (auth) {
+  setPersistence(auth, browserLocalPersistence).catch(() => undefined);
+}
 
 export const DRIVE_SCOPES = ['https://www.googleapis.com/auth/drive.file'];
 
@@ -169,6 +178,7 @@ function waitForGisReady(timeoutMs = 2500): Promise<boolean> {
 export const trySilentRefreshAccessToken = async (
   loginHint?: string | null
 ): Promise<string | null> => {
+  if (!auth) return null;
   const hint = loginHint || auth.currentUser?.email;
   if (!hint || !firebaseConfig.oAuthClientId) return null;
   if (!isEffectiveOnline()) return null;
@@ -242,7 +252,7 @@ export const ensureValidDriveToken = async (): Promise<string | null> => {
     clearCachedToken();
   }
 
-  if (!auth.currentUser || !isEffectiveOnline()) return null;
+  if (!auth || !auth.currentUser || !isEffectiveOnline()) return null;
   return trySilentRefreshAccessToken(auth.currentUser.email);
 };
 
@@ -256,7 +266,7 @@ export const extendDriveSession = async (): Promise<{
       error: 'Perangkat sedang offline. Sambungkan internet untuk memperpanjang sesi.',
     };
   }
-  if (!auth.currentUser) {
+  if (!auth || !auth.currentUser) {
     return {
       ok: false,
       error: 'Belum ada akun Google tersimpan. Silakan masuk dengan Google Drive.',
@@ -278,6 +288,11 @@ export const initAuth = (
   onAuthNeedLogin?: (user: User | null) => void
 ) => {
   let active = true;
+
+  if (!auth) {
+    onAuthNeedLogin?.(null);
+    return () => { active = false; };
+  }
 
   getRedirectResult(auth)
     .then((redirectResult) => {
@@ -373,6 +388,10 @@ export const googleSignIn = async (): Promise<{
   user: User;
   accessToken: string;
 } | null> => {
+  if (!auth) {
+    throw new Error('Login Google Drive belum diaktifkan. Aplikasi tetap dapat digunakan secara offline dan data tersimpan di perangkat.');
+  }
+
   if (Capacitor.isNativePlatform()) {
     throw new Error(
       'Login Google Drive langsung di dalam aplikasi .APK dibatasi oleh keamanan WebView Android (origin localhost). Untuk Auto-Backup Google Drive, buka versi Web PWA di Google Chrome; dari APK ini gunakan tombol "Bagikan / Simpan Backup (.JSON)" untuk menyimpan cadangan ke Google Drive HP atau WhatsApp.'
@@ -444,6 +463,6 @@ export const googleSignIn = async (): Promise<{
 };
 
 export const logoutGoogle = async () => {
-  await auth.signOut();
+  if (auth) await auth.signOut();
   clearCachedToken();
 };
