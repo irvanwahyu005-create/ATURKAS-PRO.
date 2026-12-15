@@ -68,7 +68,6 @@ import type {
   KasTransaction,
 } from './aturkas/types';
 import { BackupView } from './components/BackupView';
-import { AIAssistant } from './components/AIAssistant';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { ContactsSyncModal } from './components/ContactsSyncModal';
 import { DebtView } from './components/DebtView';
@@ -4183,7 +4182,6 @@ export default function App() {
         </div>
       )}
     </div>
-      <AIAssistant settings={settings} onApply={handleSaveSettings} />
     </MotionConfig>
   );
 }
