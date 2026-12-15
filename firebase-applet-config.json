@@ -1,9 +1,9 @@
 {
-  "apiKey": "ISI_API_KEY_FIREBASE",
-  "authDomain": "ISI_PROJECT_ID.firebaseapp.com",
-  "projectId": "ISI_PROJECT_ID",
-  "storageBucket": "ISI_PROJECT_ID.appspot.com",
-  "messagingSenderId": "ISI_MESSAGING_SENDER_ID",
-  "appId": "ISI_APP_ID",
+  "apiKey": "AIzaSyCGHnUAv8cPoh4rOm07PiZP39w-VtBbsII",
+  "authDomain": "aturkas-pro.firebaseapp.com",
+  "projectId": "aturkas-pro",
+  "storageBucket": "aturkas-pro.firebasestorage.app",
+  "messagingSenderId": "757742603550",
+  "appId": "1:757742603550:web:5f41b22c0ac6898f66cd0f",
   "oAuthClientId": "ISI_GOOGLE_OAUTH_CLIENT_ID"
 }
