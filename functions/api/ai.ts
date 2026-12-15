@@ -19,7 +19,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       'Pengaturan saat ini: ' + JSON.stringify(body.settings || {}),
       'Perintah pengguna: ' + message,
     ].join('\n');
-    const upstream = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent, {
+    const upstream = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
       body: JSON.stringify({
