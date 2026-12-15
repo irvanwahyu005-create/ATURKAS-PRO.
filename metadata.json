@@ -1,0 +1,6 @@
+{
+  "name": "ServisNota",
+  "description": "Aplikasi nota servis elektronik offline-first dengan kirim WhatsApp dan auto-backup ke Google Drive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
