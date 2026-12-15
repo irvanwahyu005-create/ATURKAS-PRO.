@@ -1,7 +1,6 @@
 name: Extract ATURKAS PRO source
 on:
-  push:
-    branches: [main]
+  # Source ZIP has already been extracted; run manually only when explicitly needed.
   workflow_dispatch:
 permissions:
   contents: write
