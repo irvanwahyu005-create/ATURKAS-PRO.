@@ -31,14 +31,17 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     if (!upstream.ok) return Response.json({ error: result.error?.message || 'Layanan AI sedang bermasalah.' }, { status: 502 });
     const raw = result.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('') || '';
     const parsed = JSON.parse(raw);
-    const allowed = ['shopName', 'shopAddress', 'shopPhone', 'footerNote', 'defaultWarrantyDays'];
     const changes: Record<string, unknown> = {};
-    if (parsed.changes && typeof parsed.changes === 'object') {
-      for (const key of allowed) {
-        if (Object.prototype.hasOwnProperty.call(parsed.changes, key)) changes[key] = parsed.changes[key];
+    const limits: Record<string, number> = { shopName: 100, shopAddress: 240, shopPhone: 40, footerNote: 180 };
+    if (parsed.changes && typeof parsed.changes === 'object' && !Array.isArray(parsed.changes)) {
+      for (const [key, value] of Object.entries(parsed.changes as Record<string, unknown>)) {
+        if (key in limits && typeof value === 'string') {
+          changes[key] = value.trim().slice(0, limits[key]);
+        } else if (key === 'defaultWarrantyDays' && typeof value === 'number' && Number.isFinite(value)) {
+          changes[key] = Math.max(0, Math.min(3650, Math.round(value)));
+        }
       }
     }
-    if (typeof changes.defaultWarrantyDays === 'number') changes.defaultWarrantyDays = Math.max(0, Math.min(3650, Math.round(changes.defaultWarrantyDays)));
     return Response.json({ message: String(parsed.message || 'Baik, saya bantu.'), changes });
   } catch {
     return Response.json({ error: 'Tidak dapat memproses jawaban AI. Coba tulis perintah lebih singkat.' }, { status: 400 });
