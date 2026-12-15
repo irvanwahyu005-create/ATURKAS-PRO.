@@ -59,7 +59,12 @@ export const AIAssistant: React.FC<Props> = ({ settings, onApply }) => {
     if (!proposal) return;
     setBusy(true);
     try {
-      await onApply({ ...settings, ...proposal });
+      const next = { ...settings, ...proposal };
+      if (typeof proposal.defaultWarrantyDays === 'number') {
+        next.defaultWarrantyValue = proposal.defaultWarrantyDays;
+        next.defaultWarrantyUnit = 'hari';
+      }
+      await onApply(next);
       setReply((old) => old + '\n\nPerubahan sudah diterapkan dan disimpan.');
       setProposal(undefined);
     } catch {
