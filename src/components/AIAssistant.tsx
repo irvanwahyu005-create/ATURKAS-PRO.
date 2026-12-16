@@ -79,11 +79,11 @@ export const AIAssistant: React.FC<Props> = ({ settings, onApply }) => {
       {open ? (
         <section className="w-[min(92vw,380px)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
           <header className="flex items-center justify-between bg-blue-700 px-4 py-3 text-white">
-            <div><strong>Asisten AI ATURKAS PRO</strong><p className="text-xs text-blue-100">Bantu atur informasi toko dan nota</p></div>
+            <div><strong>Asisten AI ATURKAS PRO</strong><p className="text-xs text-blue-100">Asisten pengembang aplikasi ATURKAS PRO</p></div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Tutup asisten" className="rounded-lg px-2 py-1 text-xl">×</button>
           </header>
           <div className="max-h-64 space-y-3 overflow-y-auto p-4 text-sm">
-            <p className="rounded-xl bg-slate-100 p-3 text-slate-700 dark:bg-slate-800 dark:text-slate-200">Contoh: “Ganti nama toko menjadi Payo Service Elektronik” atau “Ubah garansi default menjadi 90 hari”. Saya akan meminta persetujuan sebelum menyimpan perubahan.</p>
+            <p className="rounded-xl bg-slate-100 p-3 text-slate-700 dark:bg-slate-800 dark:text-slate-200">Saya bisa membantu merancang fitur, memahami modul, menganalisis error, menyusun perbaikan kode, dan mengembangkan ATURKAS PRO. Perubahan kode harus melalui GitHub dan persetujuan Anda. Contoh: “Bagaimana memperbaiki sinkronisasi Google Drive?” atau “Rancang fitur laporan laba rugi”.</p>
             {reply && <p className="whitespace-pre-wrap rounded-xl bg-blue-50 p-3 text-slate-800 dark:bg-blue-950 dark:text-blue-100">{reply}</p>}
             {proposal && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-slate-800"><strong>Perubahan yang diusulkan:</strong><pre className="mt-2 whitespace-pre-wrap text-xs">{JSON.stringify(proposal, null, 2)}</pre><button type="button" disabled={busy} onClick={apply} className="mt-3 w-full rounded-lg bg-blue-700 px-3 py-2 font-semibold text-white disabled:opacity-50">Setujui & Terapkan</button></div>}
             {error && <p className="text-sm text-red-600">{error}</p>}
