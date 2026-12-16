@@ -200,7 +200,7 @@ type AppTab = 'nota' | 'jadwal' | 'stok' | 'pengaturan';
 type FilterStatus = 'Semua' | ServiceStatus;
 type WarrantyFilter = 'Semua' | 'Aktif' | 'Habis' | 'Tanpa';
 
-const LS_WORKSPACE = 'aturkas_workspace_v3';
+const LS_WORKSPACE = 'aturkas_workspace_v4';
 const LS_THEME = 'aturkas_theme';
 
 const FILTER_TABS: FilterStatus[] = [
