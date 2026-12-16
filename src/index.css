@@ -223,3 +223,69 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Visible professional refresh: panels, cards, controls and mobile spacing */
+@layer components {
+  main.no-print > div {
+    border-radius: 1.25rem;
+  }
+
+  main.no-print [class*="rounded-xl"][class*="border"],
+  main.no-print [class*="rounded-2xl"][class*="border"],
+  main.no-print [class*="rounded-lg"][class*="border"] {
+    border-color: #e2e8f0;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.035);
+    transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+
+  .dark main.no-print [class*="rounded-xl"][class*="border"],
+  .dark main.no-print [class*="rounded-2xl"][class*="border"],
+  .dark main.no-print [class*="rounded-lg"][class*="border"] {
+    border-color: #263449;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  }
+
+  main.no-print input:not([type="checkbox"]):not([type="radio"]),
+  main.no-print select,
+  main.no-print textarea {
+    min-height: 42px;
+    border-radius: 0.7rem;
+    border-color: #cbd5e1;
+    background-color: #fff;
+  }
+
+  .dark main.no-print input:not([type="checkbox"]):not([type="radio"]),
+  .dark main.no-print select,
+  .dark main.no-print textarea {
+    border-color: #475569;
+    background-color: #0f172a;
+  }
+
+  header.no-print {
+    border-bottom-color: rgba(203, 213, 225, 0.8);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+
+  .dark header.no-print {
+    border-bottom-color: rgba(51, 65, 85, 0.8);
+    background: rgba(15, 23, 42, 0.92);
+  }
+
+  header.no-print button[class*="bg-blue-700"] {
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 10px rgba(29, 78, 216, 0.16);
+  }
+}
+
+@media (max-width: 640px) {
+  main.no-print {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  header.no-print > div:first-child {
+    gap: 0.5rem;
+  }
+}
