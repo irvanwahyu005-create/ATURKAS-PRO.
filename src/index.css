@@ -111,3 +111,115 @@
     display: none !important;
   }
 }
+
+
+/* ATURKAS PRO — refined professional interface */
+@layer base {
+  :root {
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    min-width: 320px;
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(219, 234, 254, 0.42), transparent 34rem),
+      #f8fafc;
+  }
+
+  html.dark body {
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(30, 64, 175, 0.12), transparent 34rem),
+      #020617;
+  }
+
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled), a {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 160ms;
+    transition-timing-function: ease-out;
+  }
+
+  button:focus-visible, a:focus-visible, input:focus-visible,
+  select:focus-visible, textarea:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+
+  input, select, textarea {
+    accent-color: #2563eb;
+  }
+
+  ::selection {
+    color: #1e3a8a;
+    background: #bfdbfe;
+  }
+}
+
+/* Cleaner sticky navigation and more deliberate hierarchy */
+header.no-print {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 8px 24px rgba(15, 23, 42, 0.025);
+}
+
+.dark header.no-print {
+  box-shadow: 0 1px 0 rgba(148, 163, 184, 0.06), 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+main.no-print {
+  padding-top: clamp(1rem, 2.5vw, 1.75rem);
+  padding-bottom: 2.5rem;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Subtle, consistent scrollbars on desktop */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.dark * {
+  scrollbar-color: #475569 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #cbd5e1;
+  background-clip: padding-box;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+  background-clip: padding-box;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
