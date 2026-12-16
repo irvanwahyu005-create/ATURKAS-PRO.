@@ -466,3 +466,14 @@ export const logoutGoogle = async () => {
   if (auth) await auth.signOut();
   clearCachedToken();
 };
+
+
+/** Token Firebase untuk autentikasi aman ke layanan AI pemilik. */
+export const getFirebaseIdToken = async (): Promise<string | null> => {
+  if (!auth?.currentUser) return null;
+  try {
+    return await auth.currentUser.getIdToken();
+  } catch {
+    return null;
+  }
+};

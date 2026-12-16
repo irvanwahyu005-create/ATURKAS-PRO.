@@ -1,5 +1,35 @@
-interface Env { GEMINI_API_KEY?: string; }
+import firebaseConfig from '../../firebase-applet-config.json';
+
+interface Env { GEMINI_API_KEY?: string; AI_OWNER_EMAIL?: string; }
+
+async function verifyOwner(request: Request, env: Env): Promise<boolean> {
+  const expectedEmail = env.AI_OWNER_EMAIL?.trim().toLowerCase();
+  const authorization = request.headers.get('Authorization') || '';
+  const match = authorization.match(/^Bearer\s+(.+)$/i);
+  if (!expectedEmail || !match) return false;
+
+  try {
+    const response = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(firebaseConfig.apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken: match[1] }),
+      }
+    );
+    if (!response.ok) return false;
+    const data = await response.json() as { users?: Array<{ email?: string; emailVerified?: boolean }> };
+    const account = data.users?.[0];
+    return Boolean(account?.emailVerified && account.email?.trim().toLowerCase() === expectedEmail);
+  } catch {
+    return false;
+  }
+}
+
 export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
+  if (!await verifyOwner(request, env)) {
+    return Response.json({ error: 'Akses AI pengembang hanya tersedia untuk akun pemilik yang sudah login. Periksa login Google dan pengaturan AI_OWNER_EMAIL di Cloudflare.' }, { status: 401 });
+  }
   if (!env.GEMINI_API_KEY) {
     return Response.json({ error: 'Kunci AI belum dipasang di Cloudflare Pages. Tambahkan GEMINI_API_KEY pada Settings > Environment variables.' }, { status: 503 });
   }
@@ -20,8 +50,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       'Pengguna harus menyetujui perubahan pengaturan sebelum perubahan disimpan.',
       'Pengaturan saat ini: ' + JSON.stringify(body.settings || {}),
       'Perintah pengguna: ' + message,
-    ].join('\\n');
-    // Coba model utama terlebih dahulu, lalu model Flash-Lite jika sedang padat.
+    ].join('\n');
     let result: { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>; error?: { message?: string } } = {};
     let lastError = 'Layanan AI sedang bermasalah.';
     let succeeded = false;

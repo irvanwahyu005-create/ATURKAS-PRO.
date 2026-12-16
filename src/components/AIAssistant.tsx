@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { ShopSettings } from '../types/receipt';
+import { getFirebaseIdToken } from '../lib/googleAuth';
 
 type Props = {
   settings: ShopSettings;
@@ -26,9 +27,11 @@ export const AIAssistant: React.FC<Props> = ({ settings, onApply }) => {
     setProposal(undefined);
     setReply('');
     try {
+      const idToken = await getFirebaseIdToken();
+      if (!idToken) throw new Error('Silakan login dengan akun Google pemilik terlebih dahulu.');
       const response = await fetch('/api/ai', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
         body: JSON.stringify({
           message: prompt.trim(),
           settings: {
