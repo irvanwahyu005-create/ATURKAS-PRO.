@@ -20,7 +20,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       'Perintah pengguna: ' + message,
     ].join('\n');
     // Coba model utama terlebih dahulu, lalu model Flash-Lite jika sedang padat.
-    let result: { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>; error?: { message?: string } };
+    let result: { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>; error?: { message?: string } } = {};
     let lastError = 'Layanan AI sedang bermasalah.';
     let succeeded = false;
     for (const model of ['gemini-3.8-flash', 'gemini-3.5-flash-lite']) {
