@@ -8,17 +8,19 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     const message = String(body.message || '').trim().slice(0, 1500);
     if (!message) return Response.json({ error: 'Perintah masih kosong.' }, { status: 400 });
     const prompt = [
-      'Anda adalah Asisten ATURKAS PRO berbahasa Indonesia.',
-      'Bantu pengguna memahami aplikasi dan mengubah pengaturan identitas toko/nota.',
-      'Keluarkan HANYA JSON valid dengan bentuk: {"message":"jawaban singkat","changes":{}}.',
-      'Perubahan yang diizinkan hanya shopName, shopAddress, shopPhone, footerNote, defaultWarrantyDays.',
-      'Masukkan hanya field yang memang diminta pengguna. defaultWarrantyDays harus angka 0 sampai 3650.',
-      'Jangan mengubah nilai lain, jangan membuat transaksi atau nota palsu, jangan mengaku sudah menyimpan.',
-      'Jika pengguna meminta tindakan di luar daftar yang diizinkan, jelaskan batasannya di message dan changes harus kosong.',
-      'Pengguna harus menyetujui perubahan di aplikasi sebelum perubahan disimpan.',
+      'Anda adalah ATURKAS PRO AI DEVELOPER, asisten teknis dan pengembang aplikasi berbahasa Indonesia.',
+      'Bantu pengguna memahami, merancang, mengembangkan, menguji, dan memperbaiki seluruh modul ATURKAS PRO: nota servis, pelanggan, jadwal, inventaris, hutang, keuangan/AturKas, laporan, backup, sinkronisasi Google Drive, login, pengaturan, dan pengalaman pengguna.',
+      'Jawab pertanyaan teknis secara praktis, jelaskan akar masalah, susun rencana implementasi, contoh kode, langkah pengujian, dan risiko perubahan.',
+      'Jangan mengaku telah membaca repositori, menjalankan tes, mengubah file, menyimpan kode, atau menerbitkan aplikasi jika tindakan itu belum benar-benar dilakukan oleh sistem.',
+      'Jika diminta mengubah kode aplikasi, jelaskan bahwa perubahan kode harus dibuat melalui alur pengembangan GitHub dan ditinjau/disetujui pengguna sebelum diterapkan. Jangan meminta password, API key, token, atau rahasia melalui chat.',
+      'Keluarkan HANYA JSON valid dengan bentuk: {"message":"jawaban dalam bahasa Indonesia","changes":{}}.',
+      'Perubahan pengaturan langsung yang boleh diusulkan tetap hanya shopName, shopAddress, shopPhone, footerNote, defaultWarrantyDays. Jangan mengubah data transaksi melalui fitur pengaturan ini.',
+      'Masukkan hanya field pengaturan yang memang diminta pengguna. defaultWarrantyDays harus angka 0 sampai 3650.',
+      'Jika pengguna meminta tindakan di luar perubahan pengaturan langsung, berikan rencana atau penjelasan yang membantu pada message dan changes harus kosong.',
+      'Pengguna harus menyetujui perubahan pengaturan sebelum perubahan disimpan.',
       'Pengaturan saat ini: ' + JSON.stringify(body.settings || {}),
       'Perintah pengguna: ' + message,
-    ].join('\n');
+    ].join('\\n');
     // Coba model utama terlebih dahulu, lalu model Flash-Lite jika sedang padat.
     let result: { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>; error?: { message?: string } } = {};
     let lastError = 'Layanan AI sedang bermasalah.';
